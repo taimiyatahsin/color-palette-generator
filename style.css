@@ -132,6 +132,34 @@ kbd {
 .lock-btn.locked { opacity: 1; background: rgba(127, 127, 127, 0.22); }
 .lock-btn svg { width: 18px; height: 18px; }
 
+.edit-btn {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.edit-btn:hover { opacity: 1; background: rgba(127, 127, 127, 0.18); }
+.edit-btn svg { width: 17px; height: 17px; }
+
+.color-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .saved { margin-top: 32px; }
 .saved h2 { font-size: 18px; font-weight: 650; margin: 0 0 10px; }
 .hint { color: var(--muted); font-size: 14px; margin: 0; }
@@ -198,6 +226,7 @@ kbd {
   .palette { grid-template-columns: 1fr; min-height: 0; }
   .swatch { min-height: 104px; justify-content: center; padding: 18px 10px; }
   .lock-btn { left: auto; right: 14px; transform: none; top: 50%; margin-top: -19px; }
+  .edit-btn { right: auto; left: 14px; top: 50%; margin-top: -19px; }
   .saved-hexes { display: none; }
   .header h1 { font-size: 25px; }
 }

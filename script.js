@@ -76,6 +76,10 @@ function candidatePalette(mode) {
     case "monochrome":
       return [24, 40, 56, 72, 87].map((l) =>
         hslToHex(base, random(35, 60), l + random(-3, 3)));
+    case "rainbow":
+      /* Hues spread right across the spectrum, so every color family shows up. */
+      return [0, 60, 130, 210, 300].map((offset) =>
+        hslToHex(base + offset + random(-10, 10), random(65, 88), random(52, 66)));
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
@@ -151,6 +155,14 @@ function render() {
               aria-label="${color.locked ? "Unlock" : "Lock"} ${color.hex}">
         ${lockIcon(color.locked)}
       </button>
+      <button class="edit-btn" type="button" aria-label="Pick any color for this swatch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+        </svg>
+      </button>
+      <input class="color-input" type="color" value="${color.hex.toLowerCase()}"
+             aria-label="Choose any color" tabindex="-1">
       <div class="name">${colorName(color.hex)}</div>
       <div class="hex">${color.hex}</div>
       <div class="rgb">rgb(${r}, ${g}, ${b})</div>
@@ -163,6 +175,18 @@ function render() {
       toast(colors[index].locked
         ? color.hex + " locked — it stays on the next generate."
         : color.hex + " unlocked.");
+    });
+
+    const colorInput = swatch.querySelector(".color-input");
+    swatch.querySelector(".edit-btn").addEventListener("click", (event) => {
+      event.stopPropagation();
+      colorInput.click();
+    });
+    colorInput.addEventListener("click", (event) => event.stopPropagation());
+    colorInput.addEventListener("change", () => {
+      colors[index] = { hex: colorInput.value.toUpperCase(), locked: true };
+      render();
+      toast(colors[index].hex + " set and locked — generate keeps it.");
     });
 
     swatch.addEventListener("click", () => copyText(color.hex, color.hex + " copied."));
