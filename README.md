@@ -6,7 +6,8 @@ Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 
 ## Features
 
-- **Six palette styles** — Random, Pastel, Analogous, Complementary, Triadic and Monochrome
+- **Seven palette styles** — Random, Pastel, Analogous, Complementary, Triadic, Monochrome and Rainbow
+- **Pick any color** — the pencil icon on each swatch opens a full color picker, so every possible color is available
 - **Lock colors** — keep the ones you love and regenerate the rest
 - **Click to copy** — hex code copied with one click, RGB values shown on every swatch
 - **Readable labels** — text color adjusts automatically for contrast on each swatch
