@@ -113,6 +113,43 @@ function candidatePalette(mode) {
     case "lavender":
       return [262, 275, 288, 250, 300].map((h, i) =>
         hslToHex(h + random(-6, 6), random(45, 70), [68, 78, 86, 60, 74][i] + random(-3, 3)));
+    case "rosegold":
+      return [[8, 45, 72], [350, 40, 80], [20, 55, 64], [340, 32, 58], [30, 60, 86]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "sakura":
+      return [[340, 70, 86], [330, 60, 78], [350, 55, 70], [320, 45, 90], [100, 35, 72]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "cottoncandy":
+      return [[320, 80, 84], [200, 85, 84], [275, 70, 86], [160, 65, 84], [45, 90, 86]]
+        .map(([h, s, l]) => hslToHex(h + random(-6, 6), s + random(-5, 5), l + random(-3, 3)));
+    case "matcha":
+      return [[85, 35, 55], [95, 30, 68], [75, 40, 42], [60, 45, 82], [110, 25, 32]]
+        .map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-5, 5), l + random(-3, 3)));
+    case "forest":
+      return [[140, 40, 24], [130, 35, 36], [150, 30, 48], [95, 30, 55], [35, 35, 38]]
+        .map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-5, 5), l + random(-3, 3)));
+    case "emerald":
+      return [[152, 75, 32], [160, 70, 42], [145, 65, 52], [170, 60, 62], [45, 70, 58]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "deepocean":
+      return [[215, 75, 16], [205, 70, 28], [195, 65, 42], [185, 60, 58], [190, 55, 82]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "royalpurple":
+      return [[268, 60, 30], [275, 55, 42], [260, 50, 55], [285, 45, 68], [45, 80, 60]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "chocolate":
+      return [[20, 55, 18], [24, 50, 28], [28, 45, 40], [32, 40, 55], [38, 55, 82]]
+        .map(([h, s, l]) => hslToHex(h + random(-3, 3), s + random(-5, 5), l + random(-3, 3)));
+    case "coffee":
+      return [[25, 40, 24], [30, 35, 38], [35, 32, 52], [40, 38, 70], [45, 50, 88]]
+        .map(([h, s, l]) => hslToHex(h + random(-3, 3), s + random(-5, 5), l + random(-3, 3)));
+    case "desert":
+      return [[35, 55, 68], [28, 60, 55], [42, 65, 78], [18, 55, 48], [50, 70, 88]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "cyberpunk":
+      /* Hot magenta and electric cyan over near-black violet. */
+      return [[315, 95, 58], [186, 100, 52], [265, 80, 22], [55, 100, 58], [150, 95, 55]]
+        .map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-4, 0), l + random(-3, 3)));
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
