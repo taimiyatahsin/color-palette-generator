@@ -11,8 +11,9 @@
 <main class="app">
   <header class="header">
     <div>
+      <p class="eyebrow">122 styles · Pinterest 2026 · Glossy Neon</p>
       <h1>Color Palette Generator</h1>
-      <p>Press <kbd>Space</kbd> for a new combination. Click a color to copy it, or use the pencil icon to pick any color you want.</p>
+      <p>Press <kbd>Space</kbd> for a new combination. Click a color to copy it, drag swatches to reorder them, or use the pencil icon to pick any color you want.</p>
     </div>
     <div class="header-actions">
       <label class="theme-picker">
@@ -160,6 +161,9 @@
       <button class="btn" id="undoBtn" type="button" disabled>Undo</button>
       <button class="btn" id="saveBtn" type="button">Save palette</button>
       <button class="btn" id="copyCssBtn" type="button">Copy CSS</button>
+      <button class="btn" id="copyHexBtn" type="button">Copy hex codes</button>
+      <button class="btn" id="copyTailwindBtn" type="button">Copy Tailwind</button>
+      <button class="btn" id="reverseBtn" type="button">Reverse order</button>
       <button class="btn" id="downloadBtn" type="button">Download PNG</button>
     </div>
   </div>
@@ -179,6 +183,10 @@
           <span class="mock-btn ghost">Learn more</span>
         </div>
         <div class="mock-cards"><span></span><span></span><span></span></div>
+      </div>
+      <div class="contrast-rows">
+        <div class="contrast-row"><span>Text contrast</span><strong id="contrastText">—</strong></div>
+        <div class="contrast-row"><span>Button contrast</span><strong id="contrastAccent">—</strong></div>
       </div>
     </div>
 
