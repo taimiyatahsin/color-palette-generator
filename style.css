@@ -749,3 +749,25 @@ h1 {
     animation: none !important;
   }
 }
+
+/* ---------- Minimalist refinement ---------- */
+.bg-orbs span { opacity: 0.34; filter: blur(95px); }
+body[data-theme="neon-night"] .bg-orbs span { opacity: 0.5; }
+.film-grain { opacity: 0.025; }
+main, .page { max-width: 1080px; }
+h1 { letter-spacing: -0.03em; font-weight: 750; }
+.toolbar, .creative-card, .preview-card, .library-card {
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.toolbar { border-radius: 20px; padding: 18px; }
+.chip {
+  padding: 7px 13px;
+  font-size: 13px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.btn { box-shadow: none; border-radius: 999px; }
+.swatch { border-radius: 20px; box-shadow: 0 12px 32px rgba(43, 34, 48, 0.10); }
+section { margin-top: 40px; }
+.library-card { border-radius: 16px; }
