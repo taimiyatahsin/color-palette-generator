@@ -347,6 +347,62 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   toast("Palette image downloaded.");
 });
 
+/* ---------- Palette library: every style at once ---------- */
+const libraryGrid = document.getElementById("libraryGrid");
+const librarySearch = document.getElementById("librarySearch");
+const libraryEmpty = document.getElementById("libraryEmpty");
+const styleList = Array.from(document.querySelectorAll(".chip")).map((chip) => ({
+  mode: chip.dataset.mode,
+  label: chip.textContent.trim(),
+}));
+let librarySamples = {};
+
+function shuffleLibrary() {
+  librarySamples = {};
+  styleList.forEach(({ mode: styleMode }) => {
+    librarySamples[styleMode] = candidatePalette(styleMode);
+  });
+}
+
+function renderLibrary() {
+  const query = librarySearch.value.trim().toLowerCase();
+  const visible = styleList.filter(({ label }) =>
+    label.toLowerCase().includes(query));
+  libraryGrid.innerHTML = "";
+  libraryEmpty.hidden = visible.length > 0;
+  visible.forEach(({ mode: styleMode, label }) => {
+    const sample = librarySamples[styleMode];
+    const card = document.createElement("button");
+    card.className = "library-card";
+    card.type = "button";
+    card.setAttribute("aria-label", "Open the " + label + " palette");
+    card.innerHTML = `
+      <span class="library-strip">
+        ${sample.map((hex) => `<span style="background:${hex}"></span>`).join("")}
+      </span>
+      <span class="library-name">${label}</span>
+      <span class="library-hexes">${sample.join("  ")}</span>`;
+    card.addEventListener("click", () => {
+      history.push(colors.map((c) => ({ ...c })));
+      mode = styleMode;
+      document.querySelectorAll(".chip").forEach((chip) =>
+        chip.classList.toggle("active", chip.dataset.mode === styleMode));
+      colors = sample.map((hex) => ({ hex, locked: false }));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      toast(label + " palette loaded.");
+    });
+    libraryGrid.appendChild(card);
+  });
+}
+
+librarySearch.addEventListener("input", renderLibrary);
+document.getElementById("shuffleLibraryBtn").addEventListener("click", () => {
+  shuffleLibrary();
+  renderLibrary();
+  toast("All styles shuffled.");
+});
+
 /* ---------- Saved palettes ---------- */
 let saved = [];
 try {
@@ -412,4 +468,6 @@ document.getElementById("saveBtn").addEventListener("click", () => {
 /* ---------- Start ---------- */
 loadFromHash();
 render();
+shuffleLibrary();
+renderLibrary();
 renderSaved();
