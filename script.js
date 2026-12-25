@@ -812,3 +812,20 @@ render();
 shuffleLibrary();
 renderLibrary();
 renderSaved();
+
+/* ---------- Cinematic parallax ---------- */
+(function () {
+  const orbs = document.getElementById("bgOrbs");
+  if (!orbs || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  document.addEventListener("mousemove", (event) => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      orbs.style.transform = "translate(" + x * -36 + "px, " + y * -28 + "px)";
+      ticking = false;
+    });
+  });
+})();

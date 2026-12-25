@@ -650,3 +650,102 @@ html[data-theme="neon"] .header h1 {
   .shade-row { grid-template-columns: repeat(7, 1fr); }
   .shade-label { display: none; }
 }
+
+/* ---------- Cinematic lively graphics ---------- */
+:root {
+  --c1: #070D1D;
+  --c2: #EC7FA5;
+  --c3: #F7F1E8;
+  --c4: #A8C3A0;
+  --c5: #8B6F5A;
+}
+body { position: relative; overflow-x: hidden; }
+.bg-orbs {
+  position: fixed;
+  inset: -12vmax;
+  z-index: -2;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.bg-orbs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+body[data-theme="neon-night"] .bg-orbs span { mix-blend-mode: screen; opacity: 0.7; }
+.bg-orbs span:nth-child(1) { width: 44vmax; height: 44vmax; left: -8vmax; top: -10vmax; background: var(--c2); }
+.bg-orbs span:nth-child(2) { width: 38vmax; height: 38vmax; right: -6vmax; top: 4vmax; background: var(--c4); animation-delay: -4s; animation-duration: 22s; }
+.bg-orbs span:nth-child(3) { width: 34vmax; height: 34vmax; left: 22vmax; top: 38vmax; background: var(--c5); animation-delay: -8s; animation-duration: 26s; }
+.bg-orbs span:nth-child(4) { width: 30vmax; height: 30vmax; right: 14vmax; bottom: -12vmax; background: var(--c1); animation-delay: -12s; }
+.bg-orbs span:nth-child(5) { width: 26vmax; height: 26vmax; left: -4vmax; bottom: 8vmax; background: var(--c3); animation-delay: -6s; animation-duration: 20s; }
+@keyframes orb-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vmax, 4vmax) scale(1.15); }
+  100% { transform: translate(-4vmax, 8vmax) scale(0.94); }
+}
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-18px, 12px); }
+  50% { transform: translate(14px, -16px); }
+  75% { transform: translate(-10px, -8px); }
+  100% { transform: translate(0, 0); }
+}
+h1 {
+  background-size: 220% auto;
+  animation: headline-flow 7s linear infinite;
+}
+@keyframes headline-flow {
+  to { background-position: 220% center; }
+}
+.swatch {
+  animation: swatch-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.swatch:nth-child(1) { animation-delay: 0.02s; }
+.swatch:nth-child(2) { animation-delay: 0.09s; }
+.swatch:nth-child(3) { animation-delay: 0.16s; }
+.swatch:nth-child(4) { animation-delay: 0.23s; }
+.swatch:nth-child(5) { animation-delay: 0.30s; }
+@keyframes swatch-rise {
+  from { opacity: 0; transform: translateY(34px) scale(0.97); filter: saturate(0.4); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: saturate(1); }
+}
+.btn-primary {
+  position: relative;
+  animation: generate-glow 2.6s ease-in-out infinite;
+}
+@keyframes generate-glow {
+  0%, 100% { box-shadow: 0 10px 28px rgba(236, 127, 165, 0.35); }
+  50% { box-shadow: 0 14px 42px rgba(236, 127, 165, 0.65), 0 0 0 6px rgba(236, 127, 165, 0.12); }
+}
+.gradient-bar {
+  background-size: 200% 100%;
+  animation: gradient-slide 6s ease-in-out infinite alternate;
+}
+@keyframes gradient-slide {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.library-card { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease; }
+.library-card:hover { transform: translateY(-5px) scale(1.02); }
+.preview-card, .creative-card, .toolbar {
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-orbs span, .film-grain, h1, .swatch, .btn-primary, .gradient-bar {
+    animation: none !important;
+  }
+}
