@@ -73,7 +73,7 @@ const random = (min, max) => min + Math.random() * (max - min);
 function candidatePalette(mode) {
   const base = random(0, 360);
   /* Every named color family: base hue and saturation, five shades. */
-  const colorFamilies = { crimson: [348, 83], scarlet: [8, 85], coral: [16, 100], peach: [28, 100], amber: [45, 100], gold: [51, 90], lemon: [60, 95], lime: [90, 70], olive: [80, 35], mint: [150, 60], teal: [174, 65], turquoise: [174, 72], aqua: [180, 85], sky: [199, 85], navy: [222, 65], indigo: [243, 60], violet: [270, 70], magenta: [300, 85], fuchsia: [308, 80], rose: [340, 75], burgundy: [345, 60], maroon: [0, 55], beige: [36, 35], ivory: [45, 45], charcoal: [220, 12], silver: [220, 10], bronze: [30, 45], copper: [22, 55], khaki: [45, 30], denim: [212, 45] };
+  const colorFamilies = { crimson: [348, 83], scarlet: [8, 85], coral: [16, 100], peach: [28, 100], amber: [45, 100], gold: [51, 90], lemon: [60, 95], lime: [90, 70], olive: [80, 35], mint: [150, 60], teal: [174, 65], turquoise: [174, 72], aqua: [180, 85], sky: [199, 85], navy: [222, 65], indigo: [243, 60], violet: [270, 70], magenta: [300, 85], fuchsia: [308, 80], rose: [340, 75], burgundy: [345, 60], maroon: [0, 55], beige: [36, 35], ivory: [45, 45], charcoal: [220, 12], silver: [220, 10], bronze: [30, 45], copper: [22, 55], khaki: [45, 30], denim: [212, 45], mustard: [46, 75], rust: [18, 78], salmon: [6, 90], tangerine: [33, 95], chartreuse: [90, 100], pistachio: [95, 38], seafoam: [152, 65], cerulean: [201, 100], cobalt: [217, 100], azure: [210, 100], sapphire: [217, 88], lilac: [300, 28], mauve: [276, 100], plum: [300, 33], orchid: [302, 59], blush: [343, 66], champagne: [40, 72], taupe: [28, 18], slate: [210, 13], ruby: [343, 87], amethyst: [270, 50], aquamarine: [160, 100], periwinkle: [240, 100], powderblue: [187, 52], hotpink: [330, 100], bubblegum: [343, 100], sepia: [30, 40], sienna: [19, 56], ochre: [36, 72], vermilion: [5, 74], raspberry: [338, 72], aubergine: [292, 28], cornflower: [219, 79], onyx: [210, 6], pearl: [42, 38], mocha: [24, 28] };
   if (colorFamilies[mode]) {
     const [hue, saturation] = colorFamilies[mode];
     return [26, 42, 56, 71, 86].map((lightness) =>
@@ -199,6 +199,42 @@ function candidatePalette(mode) {
       return ["#C8553D", "#E09F3E", "#F3E2C7", "#7A6C3A", "#3B1F16"];
     case "terracotta":
       return ["#C96F4A", "#E0A899", "#F2E3D5", "#8A5A44", "#5C3D2E"];
+    case "glossyneon":
+      /* Maximum-gloss neon: hot pink, electric cyan, acid lime, violet, laser yellow. */
+      return [[322, 100, 60], [186, 100, 55], [96, 100, 58], [272, 100, 64], [54, 100, 60]]
+        .map(([h, s, l]) => hslToHex(h + random(-6, 6), 100, l + random(-3, 3)));
+    case "vaporwave":
+      return ["#FF71CE", "#01CDFE", "#05FFA1", "#B967FF", "#FFFB96"];
+    case "synthwave":
+      return ["#FF2975", "#F222FF", "#8C1EFF", "#FF901F", "#FFD319"];
+    case "y2k":
+      return ["#C0C0C8", "#FF9DE2", "#8CE8FF", "#B8FF9D", "#7B61FF"];
+    case "retro70s":
+      return ["#D2691E", "#E9C46A", "#BC6C25", "#606C38", "#FAEDCD"];
+    case "boho":
+      return ["#CB997E", "#DDBEA9", "#FFE8D6", "#B7B7A4", "#6B705C"];
+    case "coastal":
+      return ["#EAF6F6", "#B8E0E8", "#7FB3C8", "#2A6F97", "#F2E3C6"];
+    case "japandi":
+      return ["#F5F0E8", "#D8C3A5", "#A9927D", "#5E503F", "#22333B"];
+    case "barbiecore":
+      return ["#FF69B4", "#FF1493", "#FFB6D9", "#FFF0F6", "#C2187A"];
+    case "balletcore":
+      return ["#F8E1E7", "#F2C4CE", "#E8A2B8", "#FFF7F5", "#9B7B8A"];
+    case "fairycore":
+      return ["#DFF3E4", "#A8D5BA", "#F6C6D9", "#C3B2E8", "#6A8E6F"];
+    case "lightacademia":
+      return ["#F5EFE0", "#E3D5B8", "#C9B18C", "#8A7355", "#5C4B36"];
+    case "oldmoney":
+      return ["#F4F1EA", "#D6C7A8", "#7A8450", "#334155", "#6B1F2A"];
+    case "grunge":
+      return ["#2B2B2B", "#5A4A42", "#7A6A53", "#9B2226", "#D8D2C4"];
+    case "artdeco":
+      return ["#0F2B2E", "#C9A227", "#F2E3C6", "#7A1F2B", "#1B6A6F"];
+    case "bauhaus":
+      return ["#D62828", "#F7B801", "#1D4ED8", "#111111", "#F5F0E6"];
+    case "memphis":
+      return ["#FF6B9D", "#4ECDC4", "#FFE66D", "#6C5CE7", "#F7FFF7"];
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
@@ -262,7 +298,7 @@ const lockIcon = (locked) => `
 
 function render() {
   paletteEl.classList.toggle("glossy",
-    ["neon", "cyberpunk", "electric"].includes(mode));
+    ["neon", "glossyneon", "cyberpunk", "electric", "vaporwave", "synthwave"].includes(mode));
   paletteEl.innerHTML = "";
   colors.forEach((color, index) => {
     const { r, g, b } = hexToRgb(color.hex);

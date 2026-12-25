@@ -134,12 +134,14 @@ kbd {
 
 /* Glossy neon finish for Neon, Cyberpunk and Electric Cyan palettes */
 .palette.glossy {
-  box-shadow: 0 18px 50px rgba(255, 46, 166, 0.22), 0 8px 30px rgba(0, 229, 255, 0.18);
+  box-shadow: 0 22px 64px rgba(255, 46, 166, 0.38), 0 10px 40px rgba(0, 229, 255, 0.32),
+              0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .palette.glossy .swatch {
-  box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.28),
-              inset 0 -34px 44px rgba(0, 0, 0, 0.20);
+  overflow: hidden;
+  box-shadow: inset 0 0 54px rgba(255, 255, 255, 0.42),
+              inset 0 -40px 52px rgba(0, 0, 0, 0.26);
 }
 
 .palette.glossy .swatch::before {
@@ -148,14 +150,39 @@ kbd {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(120% 55% at 50% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 42%,
-                    rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.16));
+    radial-gradient(130% 60% at 50% 0%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0) 44%,
+                    rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.28));
+}
+
+/* Animated diagonal shine sweeping across glossy swatches. */
+.palette.glossy .swatch::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -70%;
+  width: 45%;
+  height: 170%;
+  pointer-events: none;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0),
+              rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  mix-blend-mode: screen;
+  animation: glossy-shine 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes glossy-shine {
+  from { left: -70%; }
+  to { left: 125%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette.glossy .swatch::after { animation: none; left: 30%; }
 }
 
 .palette.glossy .swatch > * { position: relative; z-index: 1; }
 .palette.glossy .lock-btn, .palette.glossy .edit-btn { position: absolute; z-index: 2; }
-.palette.glossy .hex { text-shadow: 0 0 14px rgba(255, 255, 255, 0.75), 0 1px 2px rgba(0, 0, 0, 0.25); }
+.palette.glossy .hex { text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 34px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.3); }
 
 /* Glossy dark site themes */
 html[data-theme="neon"] body,
