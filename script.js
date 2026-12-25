@@ -41,6 +41,14 @@ function textColorFor(hex) {
 }
 
 function colorName(hex) {
+  const pinterestNames = {
+    "#D7EFFF": "Cool Blue",
+    "#AEB8A0": "Jade",
+    "#351E28": "Plum Noir",
+    "#E9F056": "Wasabi",
+    "#FF5C34": "Persimmon",
+  };
+  if (pinterestNames[hex]) return pinterestNames[hex];
   const { h, s, l } = hexToHsl(hex);
   if (s < 10) return l > 85 ? "Soft White" : l < 18 ? "Charcoal" : "Gray";
   if (h >= 335 && s >= 40 && l < 42) return "Red Wine";
@@ -150,6 +158,38 @@ function candidatePalette(mode) {
       /* Hot magenta and electric cyan over near-black violet. */
       return [[315, 95, 58], [186, 100, 52], [265, 80, 22], [55, 100, 58], [150, 95, 55]]
         .map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-4, 0), l + random(-3, 3)));
+    case "pinterest2026":
+      /* The official Pinterest Palette 2026: Cool Blue, Jade, Plum Noir, Wasabi, Persimmon. */
+      return ["#D7EFFF", "#AEB8A0", "#351E28", "#E9F056", "#FF5C34"];
+    case "coolblue":
+      return [[202, 100, 92], [200, 82, 82], [210, 72, 68], [195, 62, 55], [220, 48, 38]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "jade":
+      return [[84, 16, 68], [95, 22, 57], [80, 24, 78], [110, 20, 44], [70, 28, 88]]
+        .map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-4, 4), l + random(-3, 3)));
+    case "plumnoir":
+      return [[330, 26, 16], [335, 32, 25], [320, 27, 35], [345, 38, 44], [30, 32, 70]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-4, 4), l + random(-3, 3)));
+    case "wasabi":
+      return [[64, 82, 63], [70, 76, 54], [58, 86, 73], [80, 62, 44], [45, 82, 82]]
+        .map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-4, 4), l + random(-3, 3)));
+    case "persimmon":
+      return [[10, 100, 60], [16, 96, 54], [5, 90, 49], [28, 96, 62], [40, 92, 78]]
+        .map(([h, s, l]) => hslToHex(h + random(-3, 3), s + random(-4, 0), l + random(-3, 3)));
+    case "coquette":
+      return ["#F8CBD6", "#EA93A5", "#FFF5F1", "#C9A3A8", "#713D4B"];
+    case "sagecream":
+      return ["#9CAF88", "#CBD5C0", "#F5F1E6", "#C9A27E", "#3E4A36"];
+    case "darkacademia":
+      return ["#E8D8B0", "#6B4C2A", "#1C1612", "#7A7A50", "#C9A84C"];
+    case "cottagecore":
+      return ["#8AB87A", "#E8B4C0", "#FDF4DC", "#C0B0D4", "#7A5C3E"];
+    case "dreamcore":
+      return ["#B497BD", "#E5E4E2", "#A8C0D8", "#F4C0C8", "#2A1E3C"];
+    case "cozyfall":
+      return ["#C8553D", "#E09F3E", "#F3E2C7", "#7A6C3A", "#3B1F16"];
+    case "terracotta":
+      return ["#C96F4A", "#E0A899", "#F2E3D5", "#8A5A44", "#5C3D2E"];
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
