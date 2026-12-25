@@ -14,7 +14,21 @@
       <h1>Color Palette Generator</h1>
       <p>Press <kbd>Space</kbd> for a new combination. Click a color to copy it, or use the pencil icon to pick any color you want.</p>
     </div>
-    <button class="btn primary" id="generateBtn" type="button">Generate</button>
+    <div class="header-actions">
+      <label class="theme-picker">
+        Site theme
+        <select id="themeSelect" aria-label="Choose the site color theme">
+          <option value="blossom">Blossom Pink</option>
+          <option value="glacier">Glacier Blue</option>
+          <option value="matcha">Matcha</option>
+          <option value="lavender">Lavender Dream</option>
+          <option value="redwine">Red Wine</option>
+          <option value="electric">Electric Cyan</option>
+          <option value="neon">Neon Night</option>
+        </select>
+      </label>
+      <button class="btn primary" id="generateBtn" type="button">Generate</button>
+    </div>
   </header>
 
   <div class="toolbar">
@@ -55,6 +69,47 @@
   </div>
 
   <section class="palette" id="palette" aria-label="Generated color palette"></section>
+
+  <section class="creative-grid">
+    <div class="tool-card">
+      <h2>Live preview</h2>
+      <p>See how this palette looks on a real design.</p>
+      <div class="mock" id="mockPreview">
+        <div class="mock-nav"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><strong>Meow Studio</strong></div>
+        <h3>Design something beautiful</h3>
+        <p class="mock-text">A calm background, a strong accent and readable text — this is your palette at work.</p>
+        <div class="mock-actions">
+          <span class="mock-btn primary">Get started</span>
+          <span class="mock-btn ghost">Learn more</span>
+        </div>
+        <div class="mock-cards"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h2>Gradient</h2>
+      <p>Your five colors blended into one gradient.</p>
+      <div class="gradient-bar" id="gradientBar"></div>
+      <div class="row">
+        <button class="btn" id="copyGradientBtn" type="button">Copy gradient CSS</button>
+      </div>
+
+      <h2 class="tool-gap">Palette name</h2>
+      <p class="palette-name" id="paletteName">—</p>
+      <div class="row">
+        <button class="btn" id="newNameBtn" type="button">New name</button>
+      </div>
+
+      <h2 class="tool-gap">Colors from a photo</h2>
+      <p>Upload any image and pull its main colors into a palette. The image never leaves your browser.</p>
+      <div class="row">
+        <label class="btn upload-btn">
+          Upload image
+          <input type="file" id="imageInput" accept="image/*" hidden>
+        </label>
+      </div>
+    </div>
+  </section>
 
   <section class="library">
     <div class="library-head">
