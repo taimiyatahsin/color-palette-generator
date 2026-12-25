@@ -104,7 +104,7 @@ const random = (min, max) => min + Math.random() * (max - min);
 function candidatePalette(mode) {
   const base = random(0, 360);
   /* Every named color family: base hue and saturation, five shades. */
-  const colorFamilies = { crimson: [348, 83], scarlet: [8, 85], coral: [16, 100], peach: [28, 100], amber: [45, 100], gold: [51, 90], lemon: [60, 95], lime: [90, 70], olive: [80, 35], mint: [150, 60], teal: [174, 65], turquoise: [174, 72], aqua: [180, 85], sky: [199, 85], navy: [222, 65], indigo: [243, 60], violet: [270, 70], magenta: [300, 85], fuchsia: [308, 80], rose: [340, 75], burgundy: [345, 60], maroon: [0, 55], beige: [36, 35], ivory: [45, 45], charcoal: [220, 12], silver: [220, 10], bronze: [30, 45], copper: [22, 55], khaki: [45, 30], denim: [212, 45], mustard: [46, 75], rust: [18, 78], salmon: [6, 90], tangerine: [33, 95], chartreuse: [90, 100], pistachio: [95, 38], seafoam: [152, 65], cerulean: [201, 100], cobalt: [217, 100], azure: [210, 100], sapphire: [217, 88], lilac: [300, 28], mauve: [276, 100], plum: [300, 33], orchid: [302, 59], blush: [343, 66], champagne: [40, 72], taupe: [28, 18], slate: [210, 13], ruby: [343, 87], amethyst: [270, 50], aquamarine: [160, 100], periwinkle: [240, 100], powderblue: [187, 52], hotpink: [330, 100], bubblegum: [343, 100], sepia: [30, 40], sienna: [19, 56], ochre: [36, 72], vermilion: [5, 74], raspberry: [338, 72], aubergine: [292, 28], cornflower: [219, 79], onyx: [210, 6], pearl: [42, 38], mocha: [24, 28] };
+  const colorFamilies = { crimson: [348, 83], scarlet: [8, 85], coral: [16, 100], peach: [28, 100], amber: [45, 100], gold: [51, 90], lemon: [60, 95], lime: [90, 70], olive: [80, 35], mint: [150, 60], teal: [174, 65], turquoise: [174, 72], aqua: [180, 85], sky: [199, 85], navy: [222, 65], indigo: [243, 60], violet: [270, 70], magenta: [300, 85], fuchsia: [308, 80], rose: [340, 75], burgundy: [345, 60], maroon: [0, 55], beige: [36, 35], ivory: [45, 45], charcoal: [220, 12], silver: [220, 10], bronze: [30, 45], copper: [22, 55], khaki: [45, 30], denim: [212, 45], mustard: [46, 75], rust: [18, 78], salmon: [6, 90], tangerine: [33, 95], chartreuse: [90, 100], pistachio: [95, 38], seafoam: [152, 65], cerulean: [201, 100], cobalt: [217, 100], azure: [210, 100], sapphire: [217, 88], lilac: [300, 28], mauve: [276, 100], plum: [300, 33], orchid: [302, 59], blush: [343, 66], champagne: [40, 72], taupe: [28, 18], slate: [210, 13], ruby: [343, 87], amethyst: [270, 50], aquamarine: [160, 100], periwinkle: [240, 100], powderblue: [187, 52], hotpink: [330, 100], bubblegum: [343, 100], sepia: [30, 40], sienna: [19, 56], ochre: [36, 72], vermilion: [5, 74], raspberry: [338, 72], aubergine: [292, 28], cornflower: [219, 79], onyx: [210, 6], pearl: [42, 38], mocha: [24, 28], apricot: [32, 90], avocado: [84, 45], banana: [52, 95], berry: [330, 60], butter: [48, 90], caramel: [32, 65], celadon: [140, 35], cerise: [330, 85], cinnamon: [24, 60], cocoa: [20, 40], daffodil: [50, 100], ebony: [30, 15], eggplant: [285, 35], flamingo: [350, 85], garnet: [350, 70], ginger: [28, 70], grape: [275, 45], hazelnut: [30, 40], honey: [42, 90], kiwi: [85, 65], latte: [32, 45], macaron: [330, 70], mango: [38, 100], melon: [12, 90], mulberry: [325, 55], opal: [175, 40], papaya: [22, 95], pomegranate: [348, 75], pumpkin: [28, 90], sage: [100, 25], sandstone: [36, 45], seaglass: [160, 40], strawberry: [348, 85], sunflower: [46, 100], vanilla: [45, 70], watermelon: [350, 90], wisteria: [270, 45] };
   if (colorFamilies[mode]) {
     const [hue, saturation] = colorFamilies[mode];
     return [26, 42, 56, 71, 86].map((lightness) =>
@@ -266,6 +266,30 @@ function candidatePalette(mode) {
       return jitterPalette(["#D62828", "#F7B801", "#1D4ED8", "#111111", "#F5F0E6"]);
     case "memphis":
       return jitterPalette(["#FF6B9D", "#4ECDC4", "#FFE66D", "#6C5CE7", "#F7FFF7"]);
+    case "softgirl":
+      return jitterPalette(["#FDE2E4", "#F9C5D5", "#F2A7BB", "#FFF6F0", "#B5838D"]);
+    case "cleangirl":
+      return jitterPalette(["#FAF6F0", "#EDE0D4", "#D8C3B0", "#B08968", "#5C4A3A"]);
+    case "vanillagirl":
+      return jitterPalette(["#FFF8EC", "#F3E5CF", "#E6CBA8", "#C8A87E", "#8A6D4B"]);
+    case "tomatogirl":
+      return jitterPalette(["#C0392B", "#E76F51", "#F4E1C1", "#7A8B4F", "#3E2A20"]);
+    case "scandi":
+      return jitterPalette(["#FFFFFF", "#E8ECEF", "#B8C4CE", "#5B7183", "#22303C"]);
+    case "nordic":
+      return jitterPalette(["#EAF2F8", "#A9CCE3", "#5D8AA8", "#2E4057", "#F2E8CF"]);
+    case "parisian":
+      return jitterPalette(["#F7F3EE", "#D9C7B8", "#8C6A5D", "#3A3238", "#A31621"]);
+    case "tokyonight":
+      return jitterPalette(["#1A1B26", "#7AA2F7", "#BB9AF7", "#7DCFFF", "#F7768E"]);
+    case "seoulpastel":
+      return jitterPalette(["#FFF1F2", "#FBCFE8", "#C4B5FD", "#A5F3FC", "#6D28D9"]);
+    case "monsoon":
+      return jitterPalette(["#263238", "#455A64", "#78909C", "#B0BEC5", "#ECEFF1"]);
+    case "rickshawart":
+      return jitterPalette(["#E63946", "#F4A261", "#2A9D8F", "#E9C46A", "#1D3557"]);
+    case "marigold":
+      return jitterPalette(["#F59E0B", "#F97316", "#FDE68A", "#B45309", "#7C2D12"]);
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
