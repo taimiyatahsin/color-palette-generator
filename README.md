@@ -1,2 +1,34 @@
-# color-palette-generator
-Generate beautiful color combinations for design. Lock colors, copy hex codes, export CSS variables and download palettes as PNG.
+# Color Palette Generator
+
+Generate beautiful color combinations for design — press **Space**, get five colors that work together.
+
+Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
+
+## Features
+
+- **Six palette styles** — Random, Pastel, Analogous, Complementary, Triadic and Monochrome
+- **Lock colors** — keep the ones you love and regenerate the rest
+- **Click to copy** — hex code copied with one click, RGB values shown on every swatch
+- **Readable labels** — text color adjusts automatically for contrast on each swatch
+- **Copy CSS** — export the palette as CSS variables, ready to paste into a project
+- **Download PNG** — save the palette as a shareable image
+- **Save palettes** — favorites are kept in `localStorage` and can be reloaded anytime
+- **Shareable links** — the palette lives in the URL hash, so a copied link opens the same colors
+- **Undo** — step back through previous palettes
+
+## Run it
+
+Open `index.html` in any browser, or serve the folder with any static host such as GitHub Pages.
+
+## Project structure
+
+```
+color-palette-generator/
+├── index.html   # page structure
+├── style.css    # minimal white and pastel pink design
+└── script.js    # color theory, generation and export logic
+```
+
+## Author
+
+Taimiya Tahsin — [GitHub](https://github.com/taimiyatahsin)

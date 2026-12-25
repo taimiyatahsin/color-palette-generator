@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Palette Generator</title>
+<meta name="description" content="Generate beautiful color combinations for design. Lock colors, copy hex codes, export CSS variables and download palettes as PNG.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div>
+      <h1>Color Palette Generator</h1>
+      <p>Press <kbd>Space</kbd> for a new combination. Click a color to copy its hex code.</p>
+    </div>
+    <button class="btn primary" id="generateBtn" type="button">Generate</button>
+  </header>
+
+  <div class="toolbar">
+    <div class="modes" role="group" aria-label="Palette style">
+      <button class="chip active" data-mode="random" type="button">Random</button>
+      <button class="chip" data-mode="pastel" type="button">Pastel</button>
+      <button class="chip" data-mode="analogous" type="button">Analogous</button>
+      <button class="chip" data-mode="complementary" type="button">Complementary</button>
+      <button class="chip" data-mode="triadic" type="button">Triadic</button>
+      <button class="chip" data-mode="monochrome" type="button">Monochrome</button>
+    </div>
+    <div class="actions">
+      <button class="btn" id="undoBtn" type="button" disabled>Undo</button>
+      <button class="btn" id="saveBtn" type="button">Save palette</button>
+      <button class="btn" id="copyCssBtn" type="button">Copy CSS</button>
+      <button class="btn" id="downloadBtn" type="button">Download PNG</button>
+    </div>
+  </div>
+
+  <section class="palette" id="palette" aria-label="Generated color palette"></section>
+
+  <section class="saved">
+    <h2>Saved palettes</h2>
+    <p class="hint" id="savedEmpty">Nothing saved yet. Find a combination you love and press “Save palette”.</p>
+    <div class="saved-list" id="savedList"></div>
+  </section>
+
+  <footer class="footer">Built with HTML, CSS and JavaScript by Taimiya Tahsin.</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
