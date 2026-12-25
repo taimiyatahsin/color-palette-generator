@@ -72,6 +72,15 @@ const random = (min, max) => min + Math.random() * (max - min);
 /* ---------- Palette generation ---------- */
 function candidatePalette(mode) {
   const base = random(0, 360);
+  /* Every named color family: base hue and saturation, five shades. */
+  const colorFamilies = { crimson: [348, 83], scarlet: [8, 85], coral: [16, 100], peach: [28, 100], amber: [45, 100], gold: [51, 90], lemon: [60, 95], lime: [90, 70], olive: [80, 35], mint: [150, 60], teal: [174, 65], turquoise: [174, 72], aqua: [180, 85], sky: [199, 85], navy: [222, 65], indigo: [243, 60], violet: [270, 70], magenta: [300, 85], fuchsia: [308, 80], rose: [340, 75], burgundy: [345, 60], maroon: [0, 55], beige: [36, 35], ivory: [45, 45], charcoal: [220, 12], silver: [220, 10], bronze: [30, 45], copper: [22, 55], khaki: [45, 30], denim: [212, 45] };
+  if (colorFamilies[mode]) {
+    const [hue, saturation] = colorFamilies[mode];
+    return [26, 42, 56, 71, 86].map((lightness) =>
+      hslToHex(hue + random(-4, 4),
+        Math.max(8, Math.min(100, saturation + random(-8, 8))),
+        lightness + random(-2, 2)));
+  }
   switch (mode) {
     case "pastel":
       return [0, 1, 2, 3, 4].map((i) =>
