@@ -43,6 +43,10 @@ function textColorFor(hex) {
 function colorName(hex) {
   const { h, s, l } = hexToHsl(hex);
   if (s < 10) return l > 85 ? "Soft White" : l < 18 ? "Charcoal" : "Gray";
+  if (h >= 335 && s >= 40 && l < 42) return "Red Wine";
+  if (h >= 185 && h < 225 && l >= 72) return "Glacier Blue";
+  if (h >= 178 && h < 198 && s >= 85 && l >= 42 && l < 64) return "Electric Cyan";
+  if (h >= 165 && h < 200 && s >= 65 && l >= 35 && l < 62) return "Tropical Blue";
   const families = [
     [15, "Red"], [45, "Orange"], [70, "Yellow"], [95, "Lime"],
     [150, "Green"], [185, "Teal"], [215, "Cyan"], [255, "Blue"],
@@ -80,6 +84,35 @@ function candidatePalette(mode) {
       /* Hues spread right across the spectrum, so every color family shows up. */
       return [0, 60, 130, 210, 300].map((offset) =>
         hslToHex(base + offset + random(-10, 10), random(65, 88), random(52, 66)));
+    case "neon":
+      /* Electric, fully saturated colors that glow on a dark background. */
+      return [0, 60, 130, 210, 300].map((offset) =>
+        hslToHex(base + offset + random(-12, 12), random(92, 100), random(55, 65)));
+    case "glacier":
+      /* Icy pale blues, from near-white frost to deep glacier water. */
+      return [
+        [195, 70, 88], [202, 55, 76], [208, 45, 64], [188, 60, 92], [215, 40, 52],
+      ].map(([h, s, l]) => hslToHex(h + random(-5, 5), s + random(-6, 6), l + random(-3, 3)));
+    case "tropical":
+      /* Lagoon teal, palm green, coral, sunshine yellow and ocean blue. */
+      return [174, 152, 16, 45, 199].map((h) =>
+        hslToHex(h + random(-8, 8), random(78, 95), random(48, 62)));
+    case "electric":
+      /* Electric cyan at the centre, with deep navy and icy mint around it. */
+      return [
+        [186, 100, 50], [192, 95, 42], [180, 92, 62], [212, 88, 30], [185, 75, 88],
+      ].map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-4, 0), l + random(-3, 3)));
+    case "redwine":
+      /* Deep burgundy and plum rising to a soft blush. */
+      return [
+        [348, 65, 22], [355, 58, 32], [340, 48, 42], [8, 60, 55], [330, 38, 78],
+      ].map(([h, s, l]) => hslToHex(h + random(-4, 4), s + random(-5, 5), l + random(-3, 3)));
+    case "sunset":
+      return [16, 32, 45, 350, 275].map((h) =>
+        hslToHex(h + random(-7, 7), random(78, 95), random(55, 70)));
+    case "lavender":
+      return [262, 275, 288, 250, 300].map((h, i) =>
+        hslToHex(h + random(-6, 6), random(45, 70), [68, 78, 86, 60, 74][i] + random(-3, 3)));
     default: {
       /* Random, but keep hues spread apart so combinations look intentional. */
       const hues = [];
