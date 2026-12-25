@@ -6,7 +6,8 @@ Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 
 ## Features
 
-- **Twenty-six palette styles** — Random, Pastel, Analogous, Complementary, Triadic, Monochrome, Rainbow, Neon, Glacier Blue, Tropical Blue, Electric Cyan, Red Wine, Sunset, Lavender, Rose Gold, Sakura, Cotton Candy, Matcha, Forest, Emerald, Deep Ocean, Royal Purple, Chocolate, Coffee, Desert Sand and Cyberpunk
+- **Thirty-nine palette styles** — Random, Pastel, Analogous, Complementary, Triadic, Monochrome, Rainbow, Neon, Glacier Blue, Tropical Blue, Electric Cyan, Red Wine, Sunset, Lavender, Rose Gold, Sakura, Cotton Candy, Matcha, Forest, Emerald, Deep Ocean, Royal Purple, Chocolate, Coffee, Desert Sand, Cyberpunk, Pinterest 2026, Cool Blue, Jade, Plum Noir, Wasabi, Persimmon, Coquette, Sage Cream, Dark Academia, Cottagecore, Dreamcore, Cozy Fall and Terracotta
+- **Pinterest Palette 2026** — the official trending five (Cool Blue, Jade, Plum Noir, Wasabi and Persimmon) with their exact hex values, from [Pinterest Business](https://business.pinterest.com/en-ca/pinterest-palette/)
 - **Site theme chooser** — restyle the whole app as Blossom Pink, Glacier Blue, Matcha, Lavender Dream, Red Wine, Electric Cyan or Neon Night, remembered between visits
 - **Live preview** — see the palette applied to a mini website design, updating as colors change
 - **Gradient maker** — blend the five colors into a gradient and copy its CSS
