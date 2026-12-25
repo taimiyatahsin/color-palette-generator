@@ -2,6 +2,10 @@
 
 Generate beautiful color combinations for design — press **Space**, get five colors that work together.
 
+**Live website:** https://taimiyatahsin.github.io/color-palette-generator/
+
+**Repository:** https://github.com/taimiyatahsin/color-palette-generator
+
 Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 
 ## Features

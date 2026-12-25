@@ -506,6 +506,29 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   toast("Palette image downloaded.");
 });
 
+document.getElementById("shareBtn").addEventListener("click", () => {
+  updateHash();
+  copyText(location.href, "Share link copied — it opens this exact palette.");
+});
+
+document.getElementById("jsonBtn").addEventListener("click", () => {
+  const data = {
+    name: document.getElementById("paletteName").textContent,
+    style: mode,
+    colors: colors.map((color) => {
+      const { r, g, b } = hexToRgb(color.hex);
+      return { hex: color.hex, rgb: [r, g, b], name: colorName(color.hex) };
+    }),
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.download = "palette.json";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+  URL.revokeObjectURL(link.href);
+  toast("Palette JSON downloaded.");
+});
+
 /* ---------- Site theme chooser ---------- */
 const themeSelect = document.getElementById("themeSelect");
 const savedTheme = storageGet("palette-site-theme");
@@ -544,8 +567,37 @@ function updateCreative() {
     textRatio.toFixed(2) + " : 1 · " + badge(textRatio);
   document.getElementById("contrastAccent").textContent =
     accentRatio.toFixed(2) + " : 1 · " + badge(accentRatio);
+  renderShades(hexes);
   document.getElementById("gradientBar").style.background =
     `linear-gradient(90deg, ${hexes.join(", ")})`;
+}
+
+function renderShades(hexes) {
+  const grid = document.getElementById("shadesGrid");
+  grid.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  hexes.forEach((hex) => {
+    const { h, s } = hexToHsl(hex);
+    const row = document.createElement("div");
+    row.className = "shade-row";
+    const label = document.createElement("span");
+    label.className = "shade-label";
+    label.textContent = hex;
+    row.appendChild(label);
+    [12, 26, 40, 54, 68, 82, 94].forEach((lightness) => {
+      const stepHex = hslToHex(h, s, lightness);
+      const step = document.createElement("button");
+      step.className = "shade-step";
+      step.type = "button";
+      step.style.background = stepHex;
+      step.title = stepHex + " — click to copy";
+      step.setAttribute("aria-label", "Copy " + stepHex);
+      step.addEventListener("click", () => copyText(stepHex, stepHex + " copied."));
+      row.appendChild(step);
+    });
+    fragment.appendChild(row);
+  });
+  grid.appendChild(fragment);
 }
 
 document.getElementById("copyGradientBtn").addEventListener("click", () => {
