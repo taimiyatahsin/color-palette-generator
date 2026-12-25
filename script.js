@@ -264,6 +264,7 @@ function render() {
   });
   undoBtn.disabled = history.length === 0;
   updateHash();
+  updateCreative();
 }
 
 function generate() {
@@ -345,6 +346,118 @@ document.getElementById("downloadBtn").addEventListener("click", () => {
   link.href = canvas.toDataURL("image/png");
   link.click();
   toast("Palette image downloaded.");
+});
+
+/* ---------- Site theme chooser ---------- */
+const themeSelect = document.getElementById("themeSelect");
+const savedTheme = localStorage.getItem("palette-site-theme");
+if (savedTheme && themeSelect.querySelector(`option[value="${savedTheme}"]`)) {
+  themeSelect.value = savedTheme;
+  document.documentElement.dataset.theme = savedTheme;
+}
+themeSelect.addEventListener("change", () => {
+  document.documentElement.dataset.theme = themeSelect.value;
+  localStorage.setItem("palette-site-theme", themeSelect.value);
+  toast(themeSelect.options[themeSelect.selectedIndex].text + " theme applied.");
+});
+
+/* ---------- Creative tools: preview, gradient, name, photo colors ---------- */
+function luminanceOf(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+}
+
+function updateCreative() {
+  const hexes = colors.map((c) => c.hex);
+  const byLight = hexes.slice().sort((a, b) => luminanceOf(b) - luminanceOf(a));
+  const bySaturation = hexes.slice().sort(
+    (a, b) => hexToHsl(b).s - hexToHsl(a).s);
+  const mock = document.getElementById("mockPreview");
+  mock.style.setProperty("--mock-bg", byLight[0]);
+  mock.style.setProperty("--mock-text", byLight[byLight.length - 1]);
+  mock.style.setProperty("--mock-accent", bySaturation[0]);
+  mock.style.setProperty("--mock-on-accent", textColorFor(bySaturation[0]));
+  mock.style.setProperty("--mock-accent2", bySaturation[1]);
+  mock.style.setProperty("--mock-soft", byLight[1]);
+  document.getElementById("gradientBar").style.background =
+    `linear-gradient(90deg, ${hexes.join(", ")})`;
+}
+
+document.getElementById("copyGradientBtn").addEventListener("click", () => {
+  const css = `background: linear-gradient(90deg, ${colors.map((c) => c.hex).join(", ")});`;
+  copyText(css, "Gradient CSS copied.");
+});
+
+const nameWords = {
+  first: ["Velvet", "Golden", "Silent", "Electric", "Gentle", "Midnight", "Crystal", "Warm", "Wild", "Dreamy"],
+  second: ["Morning", "Lagoon", "Meadow", "Ember", "Aurora", "Harbor", "Blossom", "Monsoon", "Starlight", "Garden"],
+};
+function generatePaletteName() {
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  document.getElementById("paletteName").textContent =
+    pick(nameWords.first) + " " + pick(nameWords.second);
+}
+document.getElementById("newNameBtn").addEventListener("click", generatePaletteName);
+generatePaletteName();
+
+document.getElementById("imageInput").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const image = new Image();
+  image.onload = () => {
+    const canvas = document.createElement("canvas");
+    const size = 120;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0, size, size);
+    URL.revokeObjectURL(image.src);
+    const data = ctx.getImageData(0, 0, size, size).data;
+    const buckets = new Map();
+    for (let i = 0; i < data.length; i += 16) {
+      if (data[i + 3] < 200) continue;
+      const key = [data[i] >> 5, data[i + 1] >> 5, data[i + 2] >> 5].join(",");
+      const bucket = buckets.get(key) || { r: 0, g: 0, b: 0, count: 0 };
+      bucket.r += data[i];
+      bucket.g += data[i + 1];
+      bucket.b += data[i + 2];
+      bucket.count += 1;
+      buckets.set(key, bucket);
+    }
+    const ranked = Array.from(buckets.values())
+      .sort((a, b) => b.count - a.count)
+      .map((bucket) => ({
+        r: Math.round(bucket.r / bucket.count),
+        g: Math.round(bucket.g / bucket.count),
+        b: Math.round(bucket.b / bucket.count),
+      }));
+    const picked = [];
+    for (const candidate of ranked) {
+      const farEnough = picked.every((existing) =>
+        Math.hypot(existing.r - candidate.r, existing.g - candidate.g,
+          existing.b - candidate.b) > 55);
+      if (farEnough) picked.push(candidate);
+      if (picked.length === 5) break;
+    }
+    while (picked.length < 5 && ranked.length) {
+      picked.push(ranked[picked.length % ranked.length]);
+    }
+    if (!picked.length) {
+      toast("Could not read colors from that image.");
+      return;
+    }
+    history.push(colors.map((c) => ({ ...c })));
+    colors = picked.map(({ r, g, b }) => ({
+      hex: ("#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""))
+        .toUpperCase(),
+      locked: false,
+    }));
+    render();
+    toast("Palette created from your photo.");
+  };
+  image.onerror = () => toast("Could not open that image.");
+  image.src = URL.createObjectURL(file);
+  event.target.value = "";
 });
 
 /* ---------- Palette library: every style at once ---------- */

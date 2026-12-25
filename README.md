@@ -7,6 +7,11 @@ Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 ## Features
 
 - **Twenty-six palette styles** — Random, Pastel, Analogous, Complementary, Triadic, Monochrome, Rainbow, Neon, Glacier Blue, Tropical Blue, Electric Cyan, Red Wine, Sunset, Lavender, Rose Gold, Sakura, Cotton Candy, Matcha, Forest, Emerald, Deep Ocean, Royal Purple, Chocolate, Coffee, Desert Sand and Cyberpunk
+- **Site theme chooser** — restyle the whole app as Blossom Pink, Glacier Blue, Matcha, Lavender Dream, Red Wine, Electric Cyan or Neon Night, remembered between visits
+- **Live preview** — see the palette applied to a mini website design, updating as colors change
+- **Gradient maker** — blend the five colors into a gradient and copy its CSS
+- **Palette names** — a creative name for every combination
+- **Colors from a photo** — upload any image and extract its main colors into a palette, entirely in the browser
 - **Explore all color types** — a library grid showing every style at once, with search, one-click loading and a shuffle-all button
 - **Pick any color** — the pencil icon on each swatch opens a full color picker, so every possible color is available
 - **Lock colors** — keep the ones you love and regenerate the rest
