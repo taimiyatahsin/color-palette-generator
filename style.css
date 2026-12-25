@@ -125,6 +125,67 @@ kbd {
   text-align: center;
 }
 
+/* Glossy neon finish for Neon, Cyberpunk and Electric Cyan palettes */
+.palette.glossy {
+  box-shadow: 0 18px 50px rgba(255, 46, 166, 0.22), 0 8px 30px rgba(0, 229, 255, 0.18);
+}
+
+.palette.glossy .swatch {
+  box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.28),
+              inset 0 -34px 44px rgba(0, 0, 0, 0.20);
+}
+
+.palette.glossy .swatch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 42%,
+                    rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.16));
+}
+
+.palette.glossy .swatch > * { position: relative; z-index: 1; }
+.palette.glossy .lock-btn, .palette.glossy .edit-btn { position: absolute; z-index: 2; }
+.palette.glossy .hex { text-shadow: 0 0 14px rgba(255, 255, 255, 0.75), 0 1px 2px rgba(0, 0, 0, 0.25); }
+
+/* Glossy dark site themes */
+html[data-theme="neon"] body,
+html[data-theme="electric"] body,
+html[data-theme="redwine"] body {
+  background:
+    radial-gradient(900px 480px at 15% -5%, var(--accent-soft), transparent 60%),
+    radial-gradient(800px 420px at 90% 0%, rgba(0, 229, 255, 0.10), transparent 55%),
+    var(--bg);
+}
+
+html[data-theme="neon"] .btn.primary,
+html[data-theme="electric"] .btn.primary {
+  box-shadow: 0 0 22px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="neon"] .chip.active,
+html[data-theme="electric"] .chip.active {
+  box-shadow: 0 0 16px var(--accent);
+}
+
+html[data-theme="neon"] .tool-card,
+html[data-theme="electric"] .tool-card,
+html[data-theme="redwine"] .tool-card,
+html[data-theme="neon"] .library-card,
+html[data-theme="electric"] .library-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="neon"] .header h1 {
+  background: linear-gradient(90deg, #ff2ea6, #00e5ff, #a6ff00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 46, 166, 0.35));
+}
+
 .swatch .name { font-size: 13px; opacity: 0.75; }
 .swatch .hex { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
 .swatch .rgb { font-size: 12px; opacity: 0.7; font-variant-numeric: tabular-nums; }

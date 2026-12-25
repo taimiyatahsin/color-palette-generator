@@ -87,7 +87,7 @@ function candidatePalette(mode) {
     case "neon":
       /* Electric, fully saturated colors that glow on a dark background. */
       return [0, 60, 130, 210, 300].map((offset) =>
-        hslToHex(base + offset + random(-12, 12), random(92, 100), random(55, 65)));
+        hslToHex(base + offset + random(-12, 12), 100, random(56, 66)));
     case "glacier":
       /* Icy pale blues, from near-white frost to deep glacier water. */
       return [
@@ -212,6 +212,8 @@ const lockIcon = (locked) => `
   </svg>`;
 
 function render() {
+  paletteEl.classList.toggle("glossy",
+    ["neon", "cyberpunk", "electric"].includes(mode));
   paletteEl.innerHTML = "";
   colors.forEach((color, index) => {
     const { r, g, b } = hexToRgb(color.hex);
