@@ -477,7 +477,15 @@ document.addEventListener("keydown", (event) => {
       !event.target.isContentEditable) {
     event.preventDefault();
     generate();
+    return;
   }
+  if (event.metaKey || event.ctrlKey || event.altKey ||
+      tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
+      event.target.isContentEditable) return;
+  const key = event.key.toLowerCase();
+  if (key === "c") document.getElementById("copyCssBtn").click();
+  else if (key === "s") document.getElementById("saveBtn").click();
+  else if (key === "r") document.getElementById("reverseBtn").click();
 });
 
 document.getElementById("copyCssBtn").addEventListener("click", () => {
