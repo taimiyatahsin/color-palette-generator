@@ -1,0 +1,321 @@
+"use strict";
+
+/* ---------- Color conversion helpers ---------- */
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s /= 100;
+  l /= 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const toHex = (x) => Math.round(x * 255).toString(16).padStart(2, "0");
+  return ("#" + toHex(f(0)) + toHex(f(8)) + toHex(f(4))).toUpperCase();
+}
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function hexToHsl(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const max = Math.max(r, g, b) / 255;
+  const min = Math.min(r, g, b) / 255;
+  const l = (max + min) / 2;
+  if (max === min) return { h: 0, s: 0, l: l * 100 };
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const rn = r / 255, gn = g / 255, bn = b / 255;
+  let h;
+  if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+  else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+  else h = ((rn - gn) / d + 4) * 60;
+  return { h, s: s * 100, l: l * 100 };
+}
+
+/* Pick black or white text that stays readable on the swatch. */
+function textColorFor(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.62 ? "#2B2230" : "#FFFFFF";
+}
+
+function colorName(hex) {
+  const { h, s, l } = hexToHsl(hex);
+  if (s < 10) return l > 85 ? "Soft White" : l < 18 ? "Charcoal" : "Gray";
+  const families = [
+    [15, "Red"], [45, "Orange"], [70, "Yellow"], [95, "Lime"],
+    [150, "Green"], [185, "Teal"], [215, "Cyan"], [255, "Blue"],
+    [290, "Purple"], [330, "Pink"], [361, "Red"],
+  ];
+  const family = families.find(([limit]) => h < limit)[1];
+  if (l > 82) return "Pale " + family;
+  if (l > 65) return "Soft " + family;
+  if (l < 28) return "Deep " + family;
+  return family;
+}
+
+const random = (min, max) => min + Math.random() * (max - min);
+
+/* ---------- Palette generation ---------- */
+function candidatePalette(mode) {
+  const base = random(0, 360);
+  switch (mode) {
+    case "pastel":
+      return [0, 1, 2, 3, 4].map((i) =>
+        hslToHex(base + i * 72 + random(-18, 18), random(55, 80), random(76, 88)));
+    case "analogous":
+      return [-36, -18, 0, 18, 36].map((offset, i) =>
+        hslToHex(base + offset, random(45, 75), [38, 55, 68, 50, 80][i] + random(-5, 5)));
+    case "complementary":
+      return [0, 0, 180, 180, 0].map((offset, i) =>
+        hslToHex(base + offset + random(-8, 8), random(45, 75), [35, 62, 45, 75, 85][i]));
+    case "triadic":
+      return [0, 120, 240, 0, 120].map((offset, i) =>
+        hslToHex(base + offset + random(-8, 8), random(45, 72), [45, 55, 65, 80, 35][i]));
+    case "monochrome":
+      return [24, 40, 56, 72, 87].map((l) =>
+        hslToHex(base, random(35, 60), l + random(-3, 3)));
+    default: {
+      /* Random, but keep hues spread apart so combinations look intentional. */
+      const hues = [];
+      while (hues.length < 5) {
+        const hue = random(0, 360);
+        if (hues.every((existing) => {
+          const diff = Math.abs(existing - hue);
+          return Math.min(diff, 360 - diff) > 35;
+        })) hues.push(hue);
+      }
+      return hues.map((hue) => hslToHex(hue, random(45, 80), random(38, 78)));
+    }
+  }
+}
+
+/* ---------- State ---------- */
+const paletteEl = document.getElementById("palette");
+const toastEl = document.getElementById("toast");
+const undoBtn = document.getElementById("undoBtn");
+const savedListEl = document.getElementById("savedList");
+const savedEmptyEl = document.getElementById("savedEmpty");
+
+let mode = "random";
+let colors = [
+  { hex: "#070D1D", locked: false },
+  { hex: "#EC7FA5", locked: false },
+  { hex: "#F7F1E8", locked: false },
+  { hex: "#A8C3A0", locked: false },
+  { hex: "#8B6F5A", locked: false },
+];
+let history = [];
+let toastTimer = null;
+
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+function updateHash() {
+  const hash = colors.map((c) => c.hex.slice(1)).join("-");
+  history.replaceState(null, "", "#" + hash);
+}
+
+function loadFromHash() {
+  const parts = location.hash.replace("#", "").split("-");
+  if (parts.length === 5 && parts.every((p) => /^[0-9A-Fa-f]{6}$/.test(p))) {
+    colors = parts.map((p) => ({ hex: "#" + p.toUpperCase(), locked: false }));
+  }
+}
+
+const lockIcon = (locked) => `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+    ${locked
+      ? '<path d="M8 11V7a4 4 0 0 1 8 0v4"></path>'
+      : '<path d="M8 11V7a4 4 0 0 1 7.5-2"></path>'}
+  </svg>`;
+
+function render() {
+  paletteEl.innerHTML = "";
+  colors.forEach((color, index) => {
+    const { r, g, b } = hexToRgb(color.hex);
+    const swatch = document.createElement("div");
+    swatch.className = "swatch";
+    swatch.style.background = color.hex;
+    swatch.style.color = textColorFor(color.hex);
+    swatch.title = "Click to copy " + color.hex;
+    swatch.innerHTML = `
+      <button class="lock-btn ${color.locked ? "locked" : ""}" type="button"
+              aria-label="${color.locked ? "Unlock" : "Lock"} ${color.hex}">
+        ${lockIcon(color.locked)}
+      </button>
+      <div class="name">${colorName(color.hex)}</div>
+      <div class="hex">${color.hex}</div>
+      <div class="rgb">rgb(${r}, ${g}, ${b})</div>
+      <div class="copy-hint">Click to copy</div>`;
+
+    swatch.querySelector(".lock-btn").addEventListener("click", (event) => {
+      event.stopPropagation();
+      colors[index].locked = !colors[index].locked;
+      render();
+      toast(colors[index].locked
+        ? color.hex + " locked — it stays on the next generate."
+        : color.hex + " unlocked.");
+    });
+
+    swatch.addEventListener("click", () => copyText(color.hex, color.hex + " copied."));
+    paletteEl.appendChild(swatch);
+  });
+  undoBtn.disabled = history.length === 0;
+  updateHash();
+}
+
+function generate() {
+  history.push(colors.map((c) => ({ ...c })));
+  if (history.length > 30) history.shift();
+  const candidates = candidatePalette(mode);
+  colors = colors.map((color, i) =>
+    color.locked ? color : { hex: candidates[i], locked: false });
+  render();
+}
+
+async function copyText(text, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (err) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  toast(message);
+}
+
+/* ---------- Controls ---------- */
+document.getElementById("generateBtn").addEventListener("click", generate);
+
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((c) =>
+      c.classList.toggle("active", c === chip));
+    mode = chip.dataset.mode;
+    generate();
+  });
+});
+
+undoBtn.addEventListener("click", () => {
+  if (!history.length) return;
+  colors = history.pop();
+  render();
+});
+
+document.addEventListener("keydown", (event) => {
+  const tag = event.target.tagName;
+  if (event.code === "Space" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "BUTTON") {
+    event.preventDefault();
+    generate();
+  }
+});
+
+document.getElementById("copyCssBtn").addEventListener("click", () => {
+  const css = ":root {\n" + colors
+    .map((color, i) => `  --color-${i + 1}: ${color.hex};`)
+    .join("\n") + "\n}";
+  copyText(css, "CSS variables copied.");
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  const barWidth = canvas.width / colors.length;
+  colors.forEach((color, i) => {
+    ctx.fillStyle = color.hex;
+    ctx.fillRect(i * barWidth, 0, barWidth, canvas.height);
+    ctx.fillStyle = textColorFor(color.hex);
+    ctx.font = "600 30px 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(color.hex, i * barWidth + barWidth / 2, canvas.height - 48);
+    ctx.font = "22px 'Segoe UI', sans-serif";
+    ctx.globalAlpha = 0.8;
+    ctx.fillText(colorName(color.hex), i * barWidth + barWidth / 2, canvas.height - 84);
+    ctx.globalAlpha = 1;
+  });
+  const link = document.createElement("a");
+  link.download = "palette-" + colors.map((c) => c.hex.slice(1)).join("-") + ".png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  toast("Palette image downloaded.");
+});
+
+/* ---------- Saved palettes ---------- */
+let saved = [];
+try {
+  saved = JSON.parse(localStorage.getItem("palette-saved") || "[]");
+} catch (err) {
+  saved = [];
+}
+
+function renderSaved() {
+  savedListEl.innerHTML = "";
+  savedEmptyEl.style.display = saved.length ? "none" : "";
+  saved.forEach((palette, index) => {
+    const item = document.createElement("div");
+    item.className = "saved-item";
+
+    const strip = document.createElement("div");
+    strip.className = "saved-strip";
+    strip.title = "Click to load this palette";
+    palette.forEach((hex) => {
+      const span = document.createElement("span");
+      span.style.background = hex;
+      strip.appendChild(span);
+    });
+    strip.addEventListener("click", () => {
+      history.push(colors.map((c) => ({ ...c })));
+      colors = palette.map((hex) => ({ hex, locked: false }));
+      render();
+      toast("Palette loaded.");
+    });
+
+    const hexes = document.createElement("span");
+    hexes.className = "saved-hexes";
+    hexes.textContent = palette.join("  ");
+
+    const remove = document.createElement("button");
+    remove.className = "delete-btn";
+    remove.type = "button";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label", "Delete saved palette");
+    remove.addEventListener("click", () => {
+      saved.splice(index, 1);
+      localStorage.setItem("palette-saved", JSON.stringify(saved));
+      renderSaved();
+    });
+
+    item.append(strip, hexes, remove);
+    savedListEl.appendChild(item);
+  });
+}
+
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const palette = colors.map((c) => c.hex);
+  if (saved.some((existing) => existing.join() === palette.join())) {
+    toast("This palette is already saved.");
+    return;
+  }
+  saved.unshift(palette);
+  localStorage.setItem("palette-saved", JSON.stringify(saved));
+  renderSaved();
+  toast("Palette saved.");
+});
+
+/* ---------- Start ---------- */
+loadFromHash();
+render();
+renderSaved();
