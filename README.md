@@ -26,6 +26,7 @@ Built with plain HTML, CSS and JavaScript. No frameworks, no build step.
 - **Download PNG** — save the palette as a shareable image
 - **Save palettes** — favorites are kept in `localStorage` and can be reloaded anytime
 - **Shareable links** — the palette lives in the URL hash, so a copied link opens the same colors
+- **Keyboard shortcuts** — Space for a new palette, C to copy CSS, S to save, R to reverse
 - **Undo** — step back through previous palettes
 
 ## Run it
