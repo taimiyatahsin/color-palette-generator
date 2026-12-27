@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fffafc"/>
+  <circle cx="1080" cy="80" r="180" fill="#ffe3ee"/>
+  <circle cx="90" cy="570" r="150" fill="#e3f2ff"/>
+  <text x="600" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#2b2135" text-anchor="middle">Color Palette Generator</text>
+  <text x="600" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#7a6a86" text-anchor="middle">171 named styles · press Space, get five colors that work together</text>
+  <g font-family="Consolas, monospace" font-size="24" text-anchor="middle">
+    <rect x="110" y="230" width="176" height="260" rx="24" fill="#1d3557"/><text x="198" y="530" fill="#2b2135">#1D3557</text>
+    <rect x="306" y="230" width="176" height="260" rx="24" fill="#ff8fab"/><text x="394" y="530" fill="#2b2135">#FF8FAB</text>
+    <rect x="502" y="230" width="176" height="260" rx="24" fill="#ffd6e0"/><text x="590" y="530" fill="#2b2135">#FFD6E0</text>
+    <rect x="698" y="230" width="176" height="260" rx="24" fill="#a8dadc"/><text x="786" y="530" fill="#2b2135">#A8DADC</text>
+    <rect x="894" y="230" width="176" height="260" rx="24" fill="#f1fa8c"/><text x="982" y="530" fill="#2b2135">#F1FA8C</text>
+  </g>
+  <text x="600" y="592" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#7a6a86" text-anchor="middle">Neon · Glacier Blue · Red Wine · Sakura · Rickshaw Art · Pinterest Palette 2026</text>
+</svg>

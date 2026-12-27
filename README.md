@@ -1,5 +1,7 @@
 # Color Palette Generator
 
+![Color Palette Generator preview](preview.svg)
+
 Generate beautiful color combinations for design — press **Space**, get five colors that work together.
 
 **Live website:** https://taimiyatahsin.github.io/color-palette-generator/
@@ -45,3 +47,5 @@ color-palette-generator/
 ## Author
 
 Taimiya Tahsin — [GitHub](https://github.com/taimiyatahsin)
+
+If this helped you, a star helps other people find it. ⭐
